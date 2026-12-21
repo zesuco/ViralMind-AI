@@ -1,102 +1,133 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ViralMind — идеи для TikTok</title>
-<style>
-:root{--bg:#0b0b12;--panel:#141421;--panel2:#1b1b2b;--text:#f4f2ff;--muted:#a5a1b8;--purple:#8b5cf6;--pink:#d946ef;--line:#29283b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#28164b 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
-header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1120px)/2));backdrop-filter:blur(12px);position:sticky;top:0;background:#0b0b12dd;z-index:5}
-.logo{font-size:21px;font-weight:850;letter-spacing:-.7px}.logo span{color:#b794ff}.badge{font-size:11px;color:#d9c9ff;border:1px solid #6344a2;border-radius:20px;padding:5px 10px}
-main{max-width:1120px;margin:0 auto;padding:54px 22px 80px}.hero{text-align:center;margin:10px auto 38px;max-width:720px}
-.eyebrow{color:#c4a8ff;font-weight:700;font-size:12px;letter-spacing:1.8px;text-transform:uppercase}
-h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-2px;margin:14px 0}
-h1 em{font-style:normal;background:linear-gradient(90deg,#a78bfa,#e879f9);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--muted);font-size:17px;margin:14px auto 0}
-.layout{display:grid;grid-template-columns: minmax(0,1.1fr) minmax(300px,.9fr);gap:20px;align-items:start}
-.card{background:linear-gradient(145deg,#191927,#12121d);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 50px #0003}
-.card h2{margin:0 0 5px;font-size:20px}.sub{color:var(--muted);margin:0 0 22px;font-size:13px}
-label{display:block;font-weight:650;font-size:13px;margin:17px 0 8px}
-input,select,textarea{width:100%;border:1px solid #343249;background:#0e0e18;color:var(--text);padding:13px 14px;border-radius:11px;font:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #8b5cf622}
-textarea{min-height:90px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button{border:0;border-radius:11px;padding:13px 17px;font:inherit;font-weight:750;cursor:pointer;transition:.18s}
-.primary{width:100%;margin-top:20px;color:white;background:linear-gradient(100deg,#7c3aed,#c026d3);box-shadow:0 8px 25px #8b5cf633}
-.primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.secondary{background:#27243a;color:#e9ddff;border:1px solid #40365d;padding:9px 12px;font-size:12px}
-.output{min-height:300px;display:flex;flex-direction:column}
-.output-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.placeholder{margin:auto;text-align:center;color:var(--muted);max-width:270px;padding:35px 0}
-.spark{font-size:34px;margin-bottom:12px}
-.result{white-space:pre-wrap;color:#eeebff;background:#0e0e18;border:1px solid #302d46;border-radius:13px;padding:17px;margin-top:18px;min-height:210px}
-.note{font-size:11px;color:#817d94;margin-top:14px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:22px}
-.feature{background:#12121d;border:1px solid var(--line);border-radius:15px;padding:17px}
-.feature b{display:block;margin:7px 0 3px}.feature p{margin:0;color:var(--muted);font-size:12px}
-footer{text-align:center;color:#77738b;font-size:12px;padding:22px;border-top:1px solid var(--line)}
-@media(max-width:760px){header{padding:0 18px}main{padding:35px 16px 55px}.layout{grid-template-columns:1fr}.features{grid-template-columns:1fr}.card{padding:19px}.hero p{font-size:15px}}
-@media(max-width:390px){.row{grid-template-columns:1fr}h1{letter-spacing:-1.3px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b12">
+  <title>ViralMind AI — помощник для авторов</title>
+  <style>
+    :root{--bg:#0b0b12;--panel:#151522;--panel2:#1d1d2d;--text:#f4f2ff;--muted:#aaa6c2;--purple:#8b5cf6;--pink:#ec4899;--line:#302d45;--green:#34d399}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at top,#21143b 0,#0b0b12 48%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{max-width:980px;margin:auto;padding:28px 16px 60px}
+    header{text-align:center;margin:14px 0 26px}
+    .logo{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,var(--purple),var(--pink));font-size:28px;box-shadow:0 10px 35px #8b5cf655}
+    h1{font-size:clamp(30px,6vw,46px);margin:12px 0 4px;letter-spacing:-1.5px}
+    h1 span{background:linear-gradient(90deg,#c4b5fd,#f9a8d4);background-clip:text;color:transparent}
+    .sub{color:var(--muted);margin:0}
+    .tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0}
+    button,.tab{border:0;border-radius:12px;padding:12px 17px;font:inherit;font-weight:650;cursor:pointer;transition:.2s}
+    .tab{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+    .tab.active{background:linear-gradient(100deg,var(--purple),#6d42cf);color:white;border-color:transparent}
+    .card{background:#151522eF;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0005}
+    .hidden{display:none!important}
+    h2{margin:0 0 16px;font-size:23px}
+    label{display:block;color:#d9d4ed;font-weight:600;margin:15px 0 7px}
+    input,select,textarea{width:100%;border:1px solid var(--line);background:#0e0e18;color:var(--text);border-radius:11px;padding:12px 13px;font:inherit;outline:none}
+    textarea{min-height:110px;resize:vertical}
+    input:focus,select:focus,textarea:focus{border-color:var(--purple)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .primary{background:linear-gradient(100deg,var(--purple),var(--pink));color:white;margin-top:18px;width:100%;padding:14px}
+    .secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+    button:active{transform:scale(.98)}
+    .result{margin-top:20px;padding:17px;border-radius:14px;background:#0e0e18;border:1px solid var(--line);white-space:pre-wrap;min-height:70px;color:#eee9ff}
+    .hint{color:var(--muted);font-size:13px;margin-top:12px}
+    .chatbox{height:360px;overflow:auto;background:#0e0e18;border:1px solid var(--line);border-radius:14px;padding:14px}
+    .msg{max-width:88%;padding:11px 14px;border-radius:14px;margin:9px 0;white-space:pre-wrap}
+    .bot{background:#242039;border:1px solid #3b315b}
+    .user{background:#5936a5;margin-left:auto}
+    .chatrow{display:flex;gap:9px;margin-top:12px}
+    .chatrow input{flex:1;min-width:0}
+    .chatrow button{background:var(--purple);color:white}
+    footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+    @media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:17px}.chatrow{flex-direction:column}.chatrow button{width:100%}}
+  </style>
 </head>
 <body>
-<header><div class="logo">Viral<span>Mind</span></div><div class="badge">BETA · РАННИЙ ДОСТУП</div></header>
-<main>
-<section class="hero">
-<div class="eyebrow">ТВОЯ ИДЕЯ — СЛЕДУЮЩИЙ РОЛИК</div>
-<h1>Создавай контент<br><em>быстрее и проще</em></h1>
-<p>Идеи, сценарии и первые фразы для коротких видео — в одном месте.</p>
-</section>
-<section class="layout">
-<div class="card">
-<h2>🎬 Генератор контента</h2><p class="sub">Заполни пару полей — получи основу для ролика.</p>
-<label for="topic">О чём твой аккаунт или ролик?</label>
-<input id="topic" placeholder="Например: игры, учёба, юмор, технологии">
-<div class="row">
-<div><label for="format">Что создаём?</label><select id="format"><option value="idea">Идеи для роликов</option><option value="script">Сценарий ролика</option><option value="hook">Цепляющее начало</option><option value="caption">Описание и хештеги</option><option value="plan">План публикаций</option></select></div>
-<div><label for="tone">Стиль</label><select id="tone"><option>Разговорный</option><option>Юмор</option><option>Обучающий</option><option>Интригующий</option><option>Спокойный</option></select></div>
-</div>
-<label for="audience">Для кого контент? (необязательно)</label>
-<input id="audience" placeholder="Например: начинающие игроки">
-<button class="primary" onclick="generate()">✨ Создать контент</button>
-<p class="note">Это первая демоверсия: генерация пока работает на встроенных шаблонах, без подключения платного ИИ.</p>
-</div>
-<div class="card output">
-<div class="output-top"><div><h2>Твой результат</h2><p class="sub" style="margin:3px 0 0">Здесь появится готовая заготовка</p></div><button class="secondary" onclick="copyResult()">Копировать</button></div>
-<div id="placeholder" class="placeholder"><div class="spark">✦</div><b>Пока здесь пусто</b><br>Введи тему и нажми «Создать контент».</div>
-<div id="result" class="result" hidden></div>
-</div>
-</section>
-<section class="features">
-<div class="feature">💡<b>Идеи</b><p>Найди новые темы для публикаций.</p></div>
-<div class="feature">🎤<b>Сценарии</b><p>Продумай структуру короткого видео.</p></div>
-<div class="feature">⚡<b>Хуки</b><p>Начни ролик с ясной и интересной фразы.</p></div>
-</section>
-</main>
-<footer>ViralMind © 2026 · Независимый экспериментальный проект. Не связан с TikTok.</footer>
-<script>
-const $=id=>document.getElementById(id);
-function generate(){
- const topic=$('topic').value.trim(), format=$('format').value, tone=$('tone').value, audience=$('audience').value.trim()||'зрителей, которым интересна эта тема';
- if(!topic){$('topic').focus();$('topic').placeholder='Сначала напиши тему 🙂';return;}
- const openers=['Вот что почти никто не учитывает в теме «'+topic+'».','3 вещи, которые я хотел(а) бы узнать раньше о теме «'+topic+'».','Проверим один популярный миф про «'+topic+'».','Если тебе интересна тема «'+topic+'», досмотри до конца.'];
- const ideas=[
- 'Разбери одну распространённую ошибку в теме «'+topic+'».',
- 'Покажи свой личный топ-3 инструментов или приёмов по теме «'+topic+'».',
- 'Сравни ожидание и реальность в теме «'+topic+'».',
- 'Ответь на частый вопрос новичков про «'+topic+'».',
- 'Проведи небольшой эксперимент и покажи результат.'
- ];
- let text='';
- if(format==='idea') text='5 идей для роликов:\n\n'+ideas.map((x,i)=>(i+1)+'. '+x).join('\n\n');
- if(format==='hook') text='Варианты начала ролика:\n\n'+openers.map((x,i)=>(i+1)+'. «'+x+'»').join('\n\n');
- if(format==='script') text='СЦЕНАРИЙ (примерно 20–30 секунд)\n\n0–3 сек. — ЗАЦЕПКА\n«'+openers[Math.floor(Math.random()*openers.length)]+'»\n\n3–10 сек. — КОНТЕКСТ\n«Сейчас коротко объясню, на что стоит обратить внимание».\n\n10–22 сек. — ОСНОВНАЯ ЧАСТЬ\nРасскажи 2–3 конкретных пункта по теме «'+topic+'». Добавь пример или личный опыт.\n\n22–30 сек. — ФИНАЛ\n«А что ты думаешь об этом? Напиши в комментариях».';
- if(format==='caption') text='Описание:\n«Небольшой разбор на тему: '+topic+'. Сохрани, чтобы не потерять, и поделись своим мнением в комментариях».\n\nХештеги:\n#'+topic.toLowerCase().replace(/[^a-zа-яё0-9]/gi,'')+' #советы #подборка #интересное #shortvideo';
- if(format==='plan') text='ПЛАН НА 5 ПУБЛИКАЦИЙ\n\nПн — '+ideas[0]+'\nВт — '+ideas[1]+'\nСр — короткий ответ на вопрос аудитории по теме «'+topic+'».\nЧт — '+ideas[2]+'\nПт — '+ideas[3]+'\n\nАудитория: '+audience+'. Стиль: '+tone+'.';
- if(format!=='plan') text+='\n\nСтиль: '+tone+'. Аудитория: '+audience+'.\n\nПодсказка: добавь собственный опыт и проверь факты перед публикацией.';
- $('placeholder').hidden=true;$('result').hidden=false;$('result').textContent=text;
-}
-function copyResult(){const t=$('result').textContent;if(!t){return;}navigator.clipboard?.writeText(t).then(()=>alert('Скопировано!')).catch(()=>alert('Выдели текст результата и скопируй вручную.'));}
-</script>
-</body></html>
+  <main class="wrap">
+    <header>
+      <div class="logo">✦</div>
+      <h1>Viral<span>Mind AI</span></h1>
+      <p class="sub">Твой помощник для идей и контента в соцсетях</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" id="generatorTab" onclick="showPage('generator')">✨ Генератор контента</button>
+      <button class="tab" id="chatTab" onclick="showPage('chat')">💬 Чат с ViralMind</button>
+    </nav>
+
+    <section class="card" id="generatorPage">
+      <h2>Создай контент для своего ролика</h2>
+      <div class="grid">
+        <div>
+          <label for="platform">Платформа</label>
+          <select id="platform"><option>TikTok</option><option>Instagram Reels</option><option>YouTube Shorts</option></select>
+        </div>
+        <div>
+          <label for="kind">Что создаём?</label>
+          <select id="kind"><option value="idea">Идеи для видео</option><option value="script">Сценарий ролика</option><option value="hook">Цепляющее начало (хук)</option><option value="caption">Описание и хештеги</option><option value="plan">Контент-план на неделю</option></select>
+        </div>
+      </div>
+      <label for="topic">Тема или ниша</label>
+      <input id="topic" placeholder="Например: игры, спорт, юмор, лайфстайл">
+      <label for="style">Стиль контента</label>
+      <select id="style"><option>Весёлый и динамичный</option><option>Полезный и обучающий</option><option>Дерзкий и провокационный</option><option>Мотивационный</option><option>История из жизни</option></select>
+      <button class="primary" onclick="generate()">Создать контент ✨</button>
+      <div class="result" id="result">Твой результат появится здесь.</div>
+      <p class="hint">Демо-режим: примеры создаются прямо в браузере. Для настоящих ответов ИИ позже подключим безопасный сервер и AI API.</p>
+    </section>
+
+    <section class="card hidden" id="chatPage">
+      <h2>Чат с ViralMind</h2>
+      <div class="chatbox" id="chatbox">
+        <div class="msg bot">Привет! Я ViralMind 👋 Напиши, для какого ролика нужна идея, сценарий или совет.</div>
+      </div>
+      <div class="chatrow">
+        <input id="chatInput" placeholder="Напиши сообщение..." onkeydown="if(event.key==='Enter')sendMessage()">
+        <button onclick="sendMessage()">Отправить</button>
+      </div>
+      <p class="hint">Сейчас чат работает в демо-режиме и отвечает по заготовленным правилам.</p>
+    </section>
+    <footer>ViralMind AI · Создавай. Публикуй. Расти. 🚀</footer>
+  </main>
+
+  <script>
+    function showPage(page){
+      document.getElementById('generatorPage').classList.toggle('hidden',page!=='generator');
+      document.getElementById('chatPage').classList.toggle('hidden',page!=='chat');
+      document.getElementById('generatorTab').classList.toggle('active',page==='generator');
+      document.getElementById('chatTab').classList.toggle('active',page==='chat');
+    }
+    function generate(){
+      const topic=document.getElementById('topic').value.trim()||'твоя тема';
+      const platform=document.getElementById('platform').value;
+      const style=document.getElementById('style').value;
+      const kind=document.getElementById('kind').value;
+      let text='';
+      if(kind==='idea') text=`5 идей для ${platform} на тему «${topic}»:\n\n1. «3 вещи, которые я хотел бы знать раньше» — быстрый список с неожиданным фактом.\n2. «Миф или правда?» — проверь популярное мнение.\n3. «Ожидание vs реальность» — покажи смешную разницу.\n4. «Мой личный топ-5» — рейтинг с короткими объяснениями.\n5. «Один день за 30 секунд» — динамичная нарезка.\n\nСтиль: ${style}.`;
+      if(kind==='script') text=`Сценарий для ${platform}: «${topic}»\n\n0–3 сек. ХУК: «Стоп! Вот что почти никто не знает о теме ${topic}».\n3–8 сек. ЗАЦЕПКА: обозначь проблему или интригу.\n8–22 сек. ОСНОВА: покажи 2–3 главных момента, добавь примеры и динамичные кадры.\n22–30 сек. ФИНАЛ: короткий вывод и призыв написать мнение в комментариях.\n\nПодача: ${style}.`;
+      if(kind==='hook') text=`10 вариантов начала ролика про «${topic}»:\n\n1. «Ты точно этого не знал…»\n2. «Не повторяй эту ошибку!»\n3. «Вот почему у тебя не получается…»\n4. «Проверим, правда ли это?»\n5. «Я попробовал это на себе — вот результат»\n6. «3 факта, которые меня удивили»\n7. «Досмотри, самое интересное в конце»\n8. «Большинство делает это неправильно»\n9. «А что, если попробовать вот так?»\n10. «Сохрани, чтобы не потерять».`;
+      if(kind==='caption') text=`Описание:\n«Немного контента про ${topic} 🔥 Какой пункт тебе понравился больше всего? Напиши в комментариях!»\n\nХештеги:\n#${topic.replace(/[^а-яА-ЯёЁa-zA-Z0-9]/g,'')} #рекомендации #интересное #shorts #reels #tiktok`;
+      if(kind==='plan') text=`Контент-план на 7 дней: ${topic}\n\nПн — знакомство с темой и короткий личный факт.\nВт — 3 полезных совета.\nСр — мифы и правда.\nЧт — ответ на комментарий или вопрос.\nПт — тренд в твоей нише.\nСб — история или закулисье.\nВс — итоги недели и вопрос аудитории.\n\nСовет: чередуй развлекательные и полезные ролики.`;
+      document.getElementById('result').textContent=text;
+    }
+    function addMessage(text,who){
+      const box=document.getElementById('chatbox');
+      const div=document.createElement('div');
+      div.className='msg '+who; div.textContent=text; box.appendChild(div); box.scrollTop=box.scrollHeight;
+    }
+    function sendMessage(){
+      const input=document.getElementById('chatInput');
+      const message=input.value.trim(); if(!message)return;
+      addMessage(message,'user'); input.value='';
+      const q=message.toLowerCase();
+      let answer='Давай превратим это в интересный ролик! Выбери одну главную мысль, начни с интригующего вопроса и закончи призывом к комментариям.';
+      if(q.includes('иде')||q.includes('придум')) answer='Могу предложить идею: начни ролик с фразы «Ты знал об этом?», затем покажи 3 неожиданных факта по своей теме. В конце спроси зрителей, какой факт удивил их больше всего.';
+      else if(q.includes('сценар')||q.includes('ролик')) answer='Простой сценарий: 1) первые 2 секунды — сильный хук; 2) коротко объясни тему; 3) покажи 2–3 интересных момента; 4) заверши ярким выводом и вопросом аудитории.';
+      else if(q.includes('хештег')) answer='Используй несколько точных хештегов по теме ролика и 1–2 общих. Важнее, чтобы они соответствовали содержанию, а не просто были популярными.';
+      else if(q.includes('привет')) answer='Привет! 👋 Рад помочь. Напиши свою нишу или тему следующего видео — вместе придумаем контент!';
+      setTimeout(()=>addMessage(answer,'bot'),350);
+    }
+  </script>
+</body>
+</html>
