@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b12">
+  <meta name="description" content="ViralMind AI — помощник для идей, сценариев и контента для TikTok, Reels и Shorts.">
+  <title>ViralMind AI — помощник для авторов</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg:#0b0b12; --panel:#151522; --panel2:#1d1b2c;
+      --text:#f5f2ff; --muted:#aaa5bd; --purple:#8b5cf6;
+      --pink:#d946ef; --line:#302d43; --green:#6ee7b7;
+    }
+    * { box-sizing:border-box }
+    html { scroll-behavior:smooth }
+    body {
+      margin:0; min-height:100vh; color:var(--text);
+      background:radial-gradient(circle at 82% 0%,#28164b 0,transparent 34%),var(--bg);
+      font:15px/1.55 Inter,system-ui,Arial,sans-serif;
+    }
+    button,input,select,textarea { font:inherit }
+    button { cursor:pointer }
+    header {
+      min-height:70px; padding:0 max(18px,calc((100% - 1120px)/2));
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      border-bottom:1px solid var(--line); background:#0b0b12e8;
+      position:sticky; top:0; z-index:5; backdrop-filter:blur(12px);
+    }
+    .logo { font-size:22px; font-weight:850; letter-spacing:-.7px }
+    .logo span,.gradient {
+      background:linear-gradient(90deg,#a78bfa,#e879f9);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .badge { color:#d9c9ff; border:1px solid #6344a2; border-radius:20px; padding:5px 10px; font-size:11px; white-space:nowrap }
+    main { max-width:1120px; margin:auto; padding:46px 20px 70px }
+    .hero { text-align:center; max-width:760px; margin:0 auto 30px }
+    .eyebrow { color:#c4a8ff; font-size:11px; font-weight:800; letter-spacing:2px; text-transform:uppercase }
+    h1 { font-size:clamp(34px,6vw,58px); line-height:1.04; letter-spacing:-2px; margin:13px 0 }
+    .hero p { color:var(--muted); font-size:17px; margin:0 auto; max-width:640px }
+    .tabs { display:flex; gap:9px; justify-content:center; flex-wrap:wrap; margin:28px 0 20px }
+    .tab {
+      border:1px solid #40365d; color:#ddd2ff; background:#211e32;
+      border-radius:12px; padding:10px 18px; font-weight:750;
+    }
+    .tab.active { color:white; border-color:transparent; background:linear-gradient(100deg,#7c3aed,#c026d3) }
+    .panel {
+      background:linear-gradient(145deg,#191927,#11111b);
+      border:1px solid var(--line); border-radius:20px; padding:24px;
+      box-shadow:0 18px 50px #0003;
+    }
+    .panel h2 { margin:0 0 4px; font-size:21px }
+    .sub { color:var(--muted); margin:0 0 18px; font-size:13px }
+    .workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:stretch }
+    label { display:block; font-size:13px; font-weight:700; margin:15px 0 7px }
+    input,select,textarea {
+      width:100%; border:1px solid #39354d; border-radius:11px;
+      background:#0e0e18; color:var(--text); padding:12px 13px; outline:none;
+    }
+    input:focus,select:focus,textarea:focus { border-color:var(--purple); box-shadow:0 0 0 3px #8b5cf622 }
+    textarea { min-height:90px; resize:vertical }
+    .row { display:grid; grid-template-columns:1fr 1fr; gap:12px }
+    .primary {
+      width:100%; margin-top:19px; border:0; border-radius:11px;
+      padding:13px 17px; color:white; font-weight:800;
+      background:linear-gradient(100deg,#7c3aed,#c026d3);
+      box-shadow:0 8px 25px #8b5cf633;
+    }
+    .primary:hover { filter:brightness(1.1) }
+    .secondary {
+      border:1px solid #40365d; border-radius:10px; padding:8px 12px;
+      color:#e9ddff; background:#27243a; font-size:12px; font-weight:700;
+    }
+    .output { min-height:350px; display:flex; flex-direction:column }
+    .output-head { display:flex; align-items:center; justify-content:space-between; gap:10px }
+    .placeholder { margin:auto; text-align:center; color:var(--muted); max-width:280px; padding:35px 0 }
+    .placeholder .spark { font-size:36px }
+    .result {
+      white-space:pre-wrap; overflow-wrap:anywhere; color:#eeebff;
+      background:#0e0e18; border:1px solid #302d46; border-radius:13px;
+      padding:17px; margin-top:17px; min-height:220px;
+    }
+    .chat-panel { padding:0; overflow:hidden }
+    .chat-toolbar { padding:14px 18px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line) }
+    .tag { font-size:11px; color:#b9a2ff; background:#2a2140; padding:5px 9px; border-radius:20px }
+    .chat { height:390px; overflow:auto; padding:18px; display:flex; flex-direction:column; gap:12px }
+    .welcome { margin:auto; text-align:center; color:var(--muted); max-width:420px; padding:20px }
+    .welcome strong { display:block; color:var(--text); font-size:18px; margin:8px }
+    .msg { max-width:86%; padding:12px 14px; border-radius:15px; white-space:pre-wrap; overflow-wrap:anywhere }
+    .bot { align-self:flex-start; background:#211e32; border:1px solid #37304f }
+    .user { align-self:flex-end; background:linear-gradient(110deg,#6d36d9,#a52bc2); color:white }
+    .suggestions { display:flex; flex-wrap:wrap; gap:8px; padding:0 16px 13px }
+    .suggestions button { border:1px solid #39334f; border-radius:20px; padding:8px 11px; background:#211e32; color:#ddd2ff; font-size:12px }
+    .composer { border-top:1px solid var(--line); padding:13px; display:flex; gap:9px; align-items:end }
+    .composer textarea { flex:1; min-height:48px; max-height:120px; resize:vertical }
+    .send { border:0; border-radius:11px; padding:12px 15px; color:white; font-weight:800; background:linear-gradient(110deg,#7c3aed,#c026d3) }
+    .send:disabled { opacity:.55; cursor:wait }
+    .hint,.note { color:#817d94; font-size:11px; text-align:center; margin:12px 0 0 }
+    .features { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; margin-top:20px }
+    .feature { background:#12121d; border:1px solid var(--line); border-radius:15px; padding:17px }
+    .feature b { display:block; margin:6px 0 3px }
+    .feature p { color:var(--muted); font-size:12px; margin:0 }
+    [hidden] { display:none !important }
+    footer { border-top:1px solid var(--line); text-align:center; color:#77738b; font-size:11px; padding:24px 16px }
+    @media(max-width:760px) {
+      header { padding:0 16px }
+      main { padding:34px 14px 52px }
+      .workspace { grid-template-columns:1fr }
+      .features { grid-template-columns:1fr }
+      .panel { padding:18px }
+      .chat-panel { padding:0 }
+      .chat { height:52vh; min-height:320px; padding:13px }
+      .msg { max-width:94% }
+      .hero p { font-size:15px }
+    }
+    @media(max-width:390px) { .row { grid-template-columns:1fr } h1 { letter-spacing:-1px } .badge { font-size:10px } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Viral<span>Mind</span> AI</div>
+    <div class="badge">BETA · РАННИЙ ДОСТУП</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">ТВОЯ ИДЕЯ — СЛЕДУЮЩИЙ РОЛИК</div>
+      <h1>Создавай контент<br><span class="gradient">быстрее и проще</span></h1>
+      <p>Идеи, сценарии, первые фразы и контент-планы для TikTok, Reels и Shorts — в одном месте.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Инструменты ViralMind">
+      <button class="tab active" type="button" data-tab="generator">🎬 Генератор контента</button>
+      <button class="tab" type="button" data-tab="chat">💬 Чат с ViralMind</button>
+    </nav>
+
+    <section id="generator" class="workspace">
+      <div class="panel">
+        <h2>🎬 Генератор контента</h2>
+        <p class="sub">Заполни пару полей — получи основу для ролика.</p>
+        <form id="generatorForm">
+          <label for="topic">О чём твой аккаунт или ролик?</label>
+          <input id="topic" required placeholder="Например: игры, учёба, юмор, технологии">
+          <div class="row">
+            <div>
+              <label for="format">Что создаём?</label>
+              <select id="format">
+                <option value="idea">Идеи для роликов</option>
+                <option value="script">Сценарий ролика</option>
+                <option value="hook">Цепляющее начало</option>
+                <option value="caption">Описание и хештеги</option>
+                <option value="plan">План публикаций</option>
+              </select>
+            </div>
+            <div>
+              <label for="tone">Стиль</label>
+              <select id="tone">
+                <option>Разговорный</option><option>Юмор</option><option>Обучающий</option>
+                <option>Интригующий</option><option>Спокойный</option>
+              </select>
+            </div>
+          </div>
+          <label for="audience">Для кого контент? (необязательно)</label>
+          <input id="audience" placeholder="Например: начинающие игроки">
+          <button class="primary" type="submit">✨ Создать контент</button>
+          <p class="note">Пока используется демонстрационная генерация на шаблонах. Подключение настоящей нейросети — следующий этап.</p>
+        </form>
+      </div>
+      <div class="panel output">
+        <div class="output-head">
+          <div><h2>Твой результат</h2><p class="sub" style="margin:3px 0 0">Здесь появится готовая заготовка</p></div>
+          <button class="secondary" id="copyResult" type="button">Копировать</button>
+        </div>
+        <div id="placeholder" class="placeholder"><div class="spark">✦</div><b>Пока здесь пусто</b><br>Введи тему и нажми «Создать контент».</div>
+        <div id="result" class="result" hidden></div>
+      </div>
+    </section>
+
+    <section id="chat" class="panel chat-panel" hidden>
+      <div class="chat-toolbar"><b>✦ Чат с ViralMind</b><span class="tag">Демо-режим</span></div>
+      <div class="chat" id="messages" aria-live="polite">
+        <div class="welcome" id="welcome">✦<strong>Привет! Я ViralMind AI</strong>Напиши, какой контент ты создаёшь, и я помогу придумать идею для ролика.</div>
+      </div>
+      <div class="suggestions">
+        <button type="button" data-prompt="Придумай 5 идей для TikTok про игры">🎮 Идеи про игры</button>
+        <button type="button" data-prompt="Напиши сценарий короткого смешного ролика">😂 Смешной сценарий</button>
+        <button type="button" data-prompt="Составь контент-план на неделю для начинающего блогера">📅 План на неделю</button>
+      </div>
+      <form class="composer" id="chatForm">
+        <textarea id="chatInput" rows="1" placeholder="Напиши сообщение..." aria-label="Сообщение"></textarea>
+        <button class="send" id="sendButton" type="submit">Отправить</button>
+      </form>
+      <p class="hint">Демо-режим: ответы пока формируются локально, без подключённой нейросети.</p>
+    </section>
+
+    <section class="features">
+      <div class="feature">💡<b>Идеи</b><p>Находи новые темы для публикаций.</p></div>
+      <div class="feature">🎤<b>Сценарии</b><p>Продумывай ролик от первой секунды до финала.</p></div>
+      <div class="feature">⚡<b>Первые фразы</b><p>Начинай видео с ясной и интересной зацепки.</p></div>
+    </section>
+  </main>
+
+  <footer>ViralMind AI © 2026 · Независимый экспериментальный проект. Не связан с TikTok.</footer>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    // Переключение между двумя инструментами в одном приложении.
+    document.querySelectorAll('[data-tab]').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach(item => item.classList.toggle('active', item === button));
+        $('generator').hidden = button.dataset.tab !== 'generator';
+        $('chat').hidden = button.dataset.tab !== 'chat';
+      });
+    });
+
+    function generateContent() {
+      const topic = $('topic').value.trim();
+      const format = $('format').value;
+      const tone = $('tone').value;
+      const audience = $('audience').value.trim() || 'зрителей, которым интересна эта тема';
+      const openers = [
+        `Вот что почти никто не учитывает в теме «${topic}».`,
+        `3 вещи, которые я хотел(а) бы узнать раньше о теме «${topic}».`,
+        `Проверим один популярный миф про «${topic}».`,
+        `Если тебе интересна тема «${topic}», досмотри до конца.`
+      ];
+      const ideas = [
+        `Разбери одну распространённую ошибку в теме «${topic}».`,
+        `Покажи личный топ-3 инструментов или приёмов по теме «${topic}».`,
+        `Сравни ожидание и реальность в теме «${topic}».`,
+        `Ответь на частый вопрос новичков про «${topic}».`,
+        `Проведи небольшой эксперимент и покажи результат.`
+      ];
+      let output = '';
+      if (format === 'idea') output = '5 идей для роликов:\n\n' + ideas.map((x,i) => `${i+1}. ${x}`).join('\n\n');
+      if (format === 'hook') output = 'Варианты начала ролика:\n\n' + openers.map((x,i) => `${i+1}. «${x}»`).join('\n\n');
+      if (format === 'script') output =
+        `СЦЕНАРИЙ (примерно 20–30 секунд)\n\n0–3 сек. — ЗАЦЕПКА\n«${openers[Math.floor(Math.random()*openers.length)]}»\n\n` +
+        `3–10 сек. — КОНТЕКСТ\n«Сейчас коротко объясню, на что стоит обратить внимание».\n\n` +
+        `10–22 сек. — ОСНОВНАЯ ЧАСТЬ\nРасскажи 2–3 конкретных пункта по теме «${topic}». Добавь пример или личный опыт.\n\n` +
+        `22–30 сек. — ФИНАЛ\n«А что ты думаешь об этом? Напиши в комментариях».`;
+      if (format === 'caption') output =
+        `Описание:\n«Небольшой разбор на тему: ${topic}. Сохрани, чтобы не потерять, и поделись мнением в комментариях».\n\n` +
+        `Хештеги:\n#${topic.toLowerCase().replace(/[^a-zа-яё0-9]/gi,'')} #советы #подборка #интересное #shortvideo`;
+      if (format === 'plan') output =
+        `ПЛАН НА 5 ПУБЛИКАЦИЙ\n\nПн — ${ideas[0]}\nВт — ${ideas[1]}\nСр — короткий ответ на вопрос аудитории по теме «${topic}».\n` +
+        `Чт — ${ideas[2]}\nПт — ${ideas[3]}\n\nАудитория: ${audience}. Стиль: ${tone}.`;
+      if (format !== 'plan') output += `\n\nСтиль: ${tone}. Аудитория: ${audience}.\n\nПодсказка: добавь собственный опыт и проверь факты перед публикацией.`;
+      $('placeholder').hidden = true;
+      $('result').hidden = false;
+      $('result').textContent = output;
+    }
+
+    $('generatorForm').addEventListener('submit', event => {
+      event.preventDefault();
+      if (!$('topic').value.trim()) { $('topic').focus(); return; }
+      generateContent();
+    });
+
+    $('copyResult').addEventListener('click', async () => {
+      const text = $('result').textContent;
+      if (!text) return;
+      try { await navigator.clipboard.writeText(text); alert('Скопировано!'); }
+      catch { alert('Не удалось скопировать автоматически. Выдели текст результата и скопируй вручную.'); }
+    });
+
+    const messages = $('messages');
+    function addMessage(text, kind) {
+      const welcome = $('welcome');
+      if (welcome) welcome.remove();
+      const element = document.createElement('div');
+      element.className = `msg ${kind}`;
+      element.textContent = text;
+      messages.appendChild(element);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function demoReply(prompt) {
+      const p = prompt.toLowerCase();
+      if (/план|недел|публикац/.test(p))
+        return 'Контент-план на 5 дней:\n\n1. Понедельник — короткий совет по твоей теме.\n2. Вторник — ошибка новичка и как её избежать.\n3. Среда — топ-3 полезных факта или инструмента.\n4. Четверг — ответ на частый вопрос подписчиков.\n5. Пятница — личный опыт или мини-история.\n\nПодсказка: начни с простого ролика и оцени реакцию аудитории.';
+      if (/сценар|смешн|ролик/.test(p))
+        return 'Черновик сценария на 20–25 секунд:\n\n0–3 сек. — Зацепка: «У тебя тоже так бывает?»\n3–8 сек. — Покажи знакомую зрителю ситуацию.\n8–18 сек. — Неожиданно переверни ожидание или добавь смешную деталь.\n18–25 сек. — Заверши короткой шуткой или вопросом зрителям.\n\nЭто шаблон: добавь свою конкретную тему и личную подачу.';
+      if (/игр|тикток|иде/.test(p))
+        return '5 идей для коротких роликов:\n\n1. Три ошибки, которые совершают новички.\n2. Ожидание против реальности — короткое сравнение.\n3. Необычный факт, о котором мало кто знает.\n4. Мой личный топ-3 — с быстрыми примерами.\n5. Проверяю популярный совет: работает или нет?\n\nВыбери одну идею и добавь собственный опыт.';
+      return 'Давай превратим задумку в ролик. Уточни тему, аудиторию и формат: идея, сценарий, первая фраза или контент-план.\n\nВажно: это пока демо-ответ. После подключения нейросети ViralMind сможет генерировать более содержательные и уникальные ответы.';
+    }
+
+    $('chatForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const prompt = $('chatInput').value.trim();
+      if (!prompt) return;
+      addMessage(prompt, 'user');
+      $('chatInput').value = '';
+      $('sendButton').disabled = true;
+      $('sendButton').textContent = '...';
+      setTimeout(() => {
+        addMessage(demoReply(prompt), 'bot');
+        $('sendButton').disabled = false;
+        $('sendButton').textContent = 'Отправить';
+        $('chatInput').focus();
+      }, 300);
+    });
+
+    document.querySelectorAll('[data-prompt]').forEach(button => {
+      button.addEventListener('click', () => {
+        $('chatInput').value = button.dataset.prompt;
+        $('chatForm').requestSubmit();
+      });
+    });
+
+    $('chatInput').addEventListener('keydown', event => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        $('chatForm').requestSubmit();
+      }
+    });
+  </script>
+</body>
+</html>
